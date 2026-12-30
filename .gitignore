@@ -11,3 +11,6 @@ Thumbs.db
 !*.env.example
 vendor/
 node_modules/
+
+# Generated installation packages
+dist/
