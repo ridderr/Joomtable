@@ -1,0 +1,11 @@
+.joomtable-wrap{max-width:100%;overflow-x:auto;margin:1rem 0}.joomtable{width:100%;border-collapse:collapse}.joomtable th,.joomtable td{padding:.65rem;border:1px solid #d2d6dc;text-align:left}.joomtable tbody tr:nth-child(even){background:rgba(120,130,140,.10)}.joomtable-sort{border:0;background:transparent;color:inherit;font:inherit;font-weight:600;cursor:pointer;text-align:left}.joomtable-sort:focus-visible{outline:2px solid #2563eb;outline-offset:2px}@media(max-width:600px){.joomtable{font-size:.9rem}}
+
+/* Joomtable standaardstijl; pas hier de kleuren aan. */
+.joomtable-wrap { --jt-green:#1E3D1D; --jt-yellow:#F8B439; }
+.joomtable-wrap .joomtable thead th { background-color:var(--jt-green) !important; color:var(--jt-yellow) !important; }
+.joomtable-wrap .joomtable thead th .joomtable-sort { color:inherit !important; width:100%; }
+.joomtable-wrap .joomtable tbody tr:hover > td { background-color:var(--jt-yellow) !important; color:var(--jt-green) !important; }
+.joomtable-wrap .joomtable tbody tr:hover > td * { color:inherit; }
+
+/* Keep sortable header labels and arrows together. */
+.joomtable-wrap .joomtable thead th .joomtable-sort{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;width:auto}
