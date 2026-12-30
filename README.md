@@ -11,7 +11,7 @@ A Joomla 6 extension package that displays administrator-defined SQL query resul
 - Click-to-sort tables with configurable central CSS.
 - Optional CSV and Excel (`.xlsx`) downloads restricted to Super Users.
 - Joomla database table prefix (`#__`) support.
-- Only Super Users can manage SQL queries. Visitors cannot submit SQL through the shortcode.
+- Only Super Users can manage SQL queries.
 
 ## Installation
 
