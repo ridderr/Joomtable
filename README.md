@@ -63,4 +63,4 @@ Intended license: **GNU GPL version 2 or later (GPL-2.0-or-later)**. Add the off
 
 ## License
 
-Copyright (c) 2026 Ruud de Ridder. Licensed under GNU GPL version 2 or (at your option) any later version (GPL-2.0-or-later). See LICENSE in the repository.
+Copyright (c) 2026 Ruud de Ridder. Licensed under GNU GPL version 2 or any later version (GPL-2.0-or-later). See LICENSE in the repository.
