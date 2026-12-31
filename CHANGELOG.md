@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.11
+- Sortable administrator table list by Title, Alias and Status.
+- New button with unsaved changes warning.
+- Copy shortcode button in the administrator table list.
+
+
 ## 1.0.10 (release candidate)
 - Editable full table stylesheet with restore-default control.
 - Corrected CSS saving and Joomla schema update handling.

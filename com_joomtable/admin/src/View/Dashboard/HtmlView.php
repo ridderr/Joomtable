@@ -11,7 +11,7 @@ class HtmlView extends BaseHtmlView {
  public function display($tpl = null) {
   $app=Factory::getApplication(); if (!$app->getIdentity()->authorise('core.admin')) throw new \RuntimeException('Geen toegang',403);
   $db=Factory::getContainer()->get(DatabaseInterface::class);
-  $q=$db->getQuery(true)->select('*')->from($db->quoteName('#__joomtable_tables'))->order('id DESC');
+  $q=$db->getQuery(true)->select('*')->from($db->quoteName('#__joomtable_tables'))->order('title ASC')->order('id ASC');
   $db->setQuery($q); $this->items=$db->loadObjectList();
   $id=$app->getInput()->getInt('id'); if ($id) { $q=$db->getQuery(true)->select('*')->from($db->quoteName('#__joomtable_tables'))->where('id = :id')->bind(':id',$id,\Joomla\Database\ParameterType::INTEGER); $db->setQuery($q); $this->record=$db->loadObject(); }
   $db->setQuery('SELECT custom_css FROM ' . $db->quoteName('#__joomtable_settings') . ' WHERE id=1');
