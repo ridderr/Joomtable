@@ -1,56 +1,54 @@
 # Joomtable
 
-A Joomla 6 extension package that displays administrator-defined SQL query results as sortable, responsive tables inside Joomla articles.
+Joomtable displays administrator-defined SQL query results as responsive, sortable tables in Joomla articles. A component manages table definitions; a content plugin renders them using a shortcode.
 
 ## Features
 
-- Display a saved query with `{joomtable your-alias}` in an article.
-- Configurable column headings and column types (`auto`, `text`, `number`, `date`).
-- Click-to-sort tables with configurable central CSS.
-- Optional CSV and Excel (`.xlsx`) downloads restricted to Super Users.
-- Joomla database table prefix (`#__`) support.
-- Only Super Users can manage SQL queries.
+- Display a saved table with `{joomtable your-alias}` in an article.
+- Configure column headings and types (`auto`, `text`, `number`, `date`).
+- Click-to-sort columns and centrally configurable table CSS.
+- Optional CSV and Excel (`.xlsx`) downloads for **Super Users**.
+- Joomla table-prefix (`#__`) support.
+- Only Super Users can create, edit or delete query definitions.
 
-## Installation
+## Requirements and compatibility
 
-1. Back up the Joomla database and site before upgrading.
-2. Download the **package ZIP** from the GitHub Releases page (not GitHub's automatic source ZIP).
-3. Install it using Joomla's extension installer.
+Developed and tested on Joomla 6, PHP 8.4 and MariaDB. The package declares Joomla 5/6 as target platforms, but Joomla 5 has not been independently tested. XLSX downloads require PHP `ZipArchive`.
+
+## Installation and upgrade
+
+1. Back up your site and database before upgrading.
+2. Download `pkg_joomtable_1.0.13.zip` from the [GitHub Releases](https://github.com/ridderr/Joomtable/releases) page. Do not use GitHub's automatic source ZIP.
+3. Install through **System > Install > Extensions**.
 4. Enable the **Content - Joomtable** plugin.
-5. In Components → Joomtable, save a query with a unique alias.
-6. Place `{joomtable your-alias}` in an article.
+5. Open **Components > Joomtable** and save a query with a unique alias.
+6. Add `{joomtable your-alias}` to a Joomla article.
 
-Example SQL:
+Example query:
 
 ```sql
-SELECT id, title
-FROM #__content
-WHERE state = 1
-ORDER BY id DESC
+SELECT id, title FROM #__content WHERE state = 1 ORDER BY id DESC
 ```
 
-Example column settings:
+Example column configuration:
 
 ```text
 ID;number
 Article title;text
 ```
 
-## Exports
+## Access and data
 
-When downloads are enabled, a User can download CSV or XLSX. CSV is semicolon-delimited and UTF-8 encoded. Excel export can preserve leading zeros in text identifiers. XLSX requires the PHP ZipArchive extension.
+Joomla article access determines who can view a rendered table. A Super User chooses which columns and rows a saved query exposes. Only trusted Super Users should maintain queries, and sensitive data should not be selected for articles accessible to unintended readers. The SQL validation accepts single SELECT statements but is not a database privilege sandbox.
 
-## Repository layout
+Exports, when enabled, are restricted to Super Users. CSV is UTF-8 and semicolon-delimited; XLSX preserves text identifiers such as values with leading zeros.
 
-- `com_joomtable/` Joomla component source
-- `plg_content_joomtable/` Joomla content plugin source
-- `pkg_joomtable.xml` package manifest
+## Updates and development
 
-## Compatibility
+The package includes a Joomla update-server definition. Release ZIP assets and `docs/updates.xml` must be published together for automatic updates. Run `python3 build.py` to create the package in `dist/`; the script validates the manifests and records/verifies its SHA-256 checksum.
 
-Developed and tested with Joomla 6, PHP 8.4, and MariaDB in a Docker test environment. In production on a public site of the developer.
+Source layout: `com_joomtable/` (component), `plg_content_joomtable/` (content plugin), `pkg_joomtable.xml` (package manifest).
 
 ## License
 
-Intended license: **GNU GPL version 2 or later (GPL-2.0-or-later)**.
-
+Copyright (C) 2026-2027 Ruud de Ridder. Licensed under GNU GPL version 2 or later (`GPL-2.0-or-later`). See [LICENSE](LICENSE).

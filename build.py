@@ -75,17 +75,16 @@ def main():
     output = output_dir / f'pkg_joomtable_{version}.zip'
     with ZipFile(output, 'w', ZIP_DEFLATED) as archive:
         archive.write(MANIFEST, MANIFEST.name)
+        archive.write(ROOT / 'LICENSE', 'LICENSE')
         for filename, data in contents.items():
             archive.writestr(filename, data)
     with ZipFile(output) as archive:
         if archive.testzip() is not None:
             raise ValueError('Package ZIP validation failed')
-    # Checksum belongs to the OUTER Joomla package ZIP, not its nested members.
     checksum = hashlib.sha256(output.read_bytes()).hexdigest()
     feed_path = ROOT / 'docs' / 'updates.xml'
     feed_text = feed_path.read_text(encoding='utf-8')
-    feed_root = ET.fromstring(feed_text)
-    feed_update = feed_root.find('update')
+    feed_update = ET.fromstring(feed_text).find('update')
     if feed_update is None:
         raise ValueError('Missing update element')
     existing = feed_update.findtext('sha256')
@@ -94,20 +93,15 @@ def main():
         if not re.fullmatch(r'[0-9a-fA-F]{64}', existing):
             raise ValueError('Invalid existing SHA-256 checksum')
         if existing.lower() != checksum:
-            raise ValueError(
-                'Checksum differs from the recorded release. '
-                'Update feed unchanged; verify the published ZIP before proceeding.'
-            )
+            raise ValueError('Checksum mismatch: published ZIP may differ. Update feed unchanged.')
         print('Existing SHA-256 verified.')
     else:
         marker = '    <targetplatform'
         if feed_text.count(marker) != 1:
-            raise ValueError('Cannot uniquely locate targetplatform; update feed unchanged')
-        new_text = feed_text.replace(
-            marker, f'    <sha256>{checksum}</sha256>\n' + marker, 1
-        )
-        ET.fromstring(new_text)
-        feed_path.write_text(new_text, encoding='utf-8')
+            raise ValueError('Cannot uniquely locate targetplatform')
+        updated = feed_text.replace(marker, f'    <sha256>{checksum}</sha256>\n' + marker, 1)
+        ET.fromstring(updated)
+        feed_path.write_text(updated, encoding='utf-8')
         print('SHA-256 added to update feed.')
     print(f'SHA-256: {checksum}')
     print(f'Created {output}')

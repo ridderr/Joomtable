@@ -14,3 +14,7 @@ node_modules/
 
 # Generated installation packages
 dist/
+
+# Python cache
+__pycache__/
+*.pyc

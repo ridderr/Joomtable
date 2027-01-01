@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.13
+- JED preparation: documentation, full GPL license included in package, and SHA-256 update metadata.
+- No intended change to table rendering or SQL behavior.
+
 ## 1.0.12
 - Joomla update server for the complete Joomtable package.
 - Author metadata updated to Ruud de Ridder.
