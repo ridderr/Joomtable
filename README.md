@@ -18,7 +18,7 @@ Developed and tested on Joomla 6, PHP 8.4 and MariaDB. The package declares Joom
 ## Installation and upgrade
 
 1. Back up your site and database before upgrading.
-2. Download `pkg_joomtable_1.0.13.zip` from the [GitHub Releases](https://github.com/ridderr/Joomtable/releases) page. Do not use GitHub's automatic source ZIP.
+2. Download `pkg_joomtable_1.0.14.zip` from the [GitHub Releases](https://github.com/ridderr/Joomtable/releases) page. Do not use GitHub's automatic source ZIP.
 3. Install through **System > Install > Extensions**.
 4. Enable the **Content - Joomtable** plugin.
 5. Open **Components > Joomtable** and save a query with a unique alias.

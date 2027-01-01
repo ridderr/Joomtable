@@ -1,3 +1,8 @@
+## 1.0.14
+- Add GPL SPDX license headers to PHP files for JED compliance.
+- Remove leading whitespace before PHP opening tag in dashboard template.
+- No functional changes.
+
 # Changelog
 
 ## 1.0.13
