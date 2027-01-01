@@ -2,8 +2,6 @@
 
 A Joomla 6 extension package that displays administrator-defined SQL query results as sortable, responsive tables inside Joomla articles.
 
-> **Status:** v1.0.10 release candidate. Tested in a Joomla 6 Docker environment, but not yet independently audited or broadly compatibility-tested.
-
 ## Features
 
 - Display a saved query with `{joomtable your-alias}` in an article.
@@ -40,11 +38,7 @@ Article title;text
 
 ## Exports
 
-When downloads are enabled, a Super User can download CSV or XLSX. CSV is semicolon-delimited and UTF-8 encoded. Excel export can preserve leading zeros in text identifiers. XLSX requires the PHP ZipArchive extension.
-
-## Security notes
-
-Only trusted administrators should be granted Super User permissions. A saved query may expose sensitive information to article readers, even when the article's permissions are set incorrectly. Avoid storing secrets or credentials in SQL. The SQL validation is not a database privilege sandbox. Consider using a database account with minimal permissions.
+When downloads are enabled, a User can download CSV or XLSX. CSV is semicolon-delimited and UTF-8 encoded. Excel export can preserve leading zeros in text identifiers. XLSX requires the PHP ZipArchive extension.
 
 ## Repository layout
 
@@ -54,9 +48,9 @@ Only trusted administrators should be granted Super User permissions. A saved qu
 
 ## Compatibility
 
-Developed and tested with Joomla 6, PHP 8.4, and MariaDB in a Docker test environment. Broader versions and hosting platforms have not been verified.
+Developed and tested with Joomla 6, PHP 8.4, and MariaDB in a Docker test environment. In production on a public site of the developer.
 
 ## License
 
-Intended license: **GNU GPL version 2 or later (GPL-2.0-or-later)**. Add the official GPL-2.0 license text in `LICENSE` and update the extension manifests before publishing a stable release.
+Intended license: **GNU GPL version 2 or later (GPL-2.0-or-later)**.
 
