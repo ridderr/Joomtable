@@ -60,7 +60,3 @@ Developed and tested with Joomla 6, PHP 8.4, and MariaDB in a Docker test enviro
 
 Intended license: **GNU GPL version 2 or later (GPL-2.0-or-later)**. Add the official GPL-2.0 license text in `LICENSE` and update the extension manifests before publishing a stable release.
 
-
-## License
-
-Copyright (c) 2026 Ruud de Ridder. Licensed under GNU GPL version 2 or any later version (GPL-2.0-or-later). See LICENSE in the repository.
