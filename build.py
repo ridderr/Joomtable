@@ -33,6 +33,19 @@ def archive_folder(folder):
 def main():
     version = manifest_version(MANIFEST)
     package_root = ET.parse(MANIFEST).getroot()
+    updates = ET.parse(ROOT / 'docs' / 'updates.xml').getroot().find('update')
+    if updates is None or updates.findtext('version') != version or updates.findtext('element') != 'pkg_joomtable' or updates.findtext('type') != 'package':
+        raise ValueError('Invalid package update XML or version mismatch')
+    download = f'https://github.com/ridderr/Joomtable/releases/download/v{version}/pkg_joomtable_{version}.zip'
+    if updates.findtext('./downloads/downloadurl') != download:
+        raise ValueError('Update XML download URL does not match the package ZIP')
+    if package_root.findtext('./updateservers/server') != 'https://ridderr.github.io/Joomtable/updates.xml':
+        raise ValueError('Missing or incorrect package update server URL')
+    for child in ('com_joomtable', 'plg_content_joomtable'):
+        child_root = ET.parse(ROOT / child / 'joomtable.xml').getroot()
+        if child_root.findtext('author') != 'Ruud de Ridder':
+            raise ValueError(f'Unexpected author in {child}')
+
     declared = {element.text.strip(): element for element in package_root.findall('./files/file') if element.text}
     if set(declared) != set(PARTS):
         raise ValueError(f'Unexpected package members: {sorted(declared)}')

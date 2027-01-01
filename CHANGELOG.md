@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.12
+- Joomla update server for the complete Joomtable package.
+- Author metadata updated to Ruud de Ridder.
+- No changes to component or plugin functionality.
+
 ## 1.0.11
 - Sortable administrator table list by Title, Alias and Status.
 - New button with unsaved changes warning.
