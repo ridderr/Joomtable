@@ -5,6 +5,7 @@ from io import BytesIO
 from zipfile import ZipFile, ZIP_DEFLATED
 import xml.etree.ElementTree as ET
 import re
+import hashlib
 
 ROOT = Path(__file__).resolve().parent
 MANIFEST = ROOT / 'pkg_joomtable.xml'
@@ -79,6 +80,36 @@ def main():
     with ZipFile(output) as archive:
         if archive.testzip() is not None:
             raise ValueError('Package ZIP validation failed')
+    # Checksum belongs to the OUTER Joomla package ZIP, not its nested members.
+    checksum = hashlib.sha256(output.read_bytes()).hexdigest()
+    feed_path = ROOT / 'docs' / 'updates.xml'
+    feed_text = feed_path.read_text(encoding='utf-8')
+    feed_root = ET.fromstring(feed_text)
+    feed_update = feed_root.find('update')
+    if feed_update is None:
+        raise ValueError('Missing update element')
+    existing = feed_update.findtext('sha256')
+    if existing is not None:
+        existing = existing.strip()
+        if not re.fullmatch(r'[0-9a-fA-F]{64}', existing):
+            raise ValueError('Invalid existing SHA-256 checksum')
+        if existing.lower() != checksum:
+            raise ValueError(
+                'Checksum differs from the recorded release. '
+                'Update feed unchanged; verify the published ZIP before proceeding.'
+            )
+        print('Existing SHA-256 verified.')
+    else:
+        marker = '    <targetplatform'
+        if feed_text.count(marker) != 1:
+            raise ValueError('Cannot uniquely locate targetplatform; update feed unchanged')
+        new_text = feed_text.replace(
+            marker, f'    <sha256>{checksum}</sha256>\n' + marker, 1
+        )
+        ET.fromstring(new_text)
+        feed_path.write_text(new_text, encoding='utf-8')
+        print('SHA-256 added to update feed.')
+    print(f'SHA-256: {checksum}')
     print(f'Created {output}')
 
 
